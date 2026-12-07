@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festival Navideño - Escuela de Ruan</title>
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --navy-dark: #06101f;
+            --navy-mid: #0e223d;
+            --crimson: #b31217;
+            --crimson-light: #e52d27;
+            --gold: #d4af37;
+            --gold-light: #fcf6ba;
+            --pine-dark: #072418;
+            --pine-light: #0f3d29;
+            --white: #ffffff;
+            --text-muted: #dbe4ee;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(ellipse at top, #163561 0%, #09172b 60%, var(--navy-dark) 100%);
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* =========================================
+           SERIE DE LUCES NAVIDEÑAS SUPERIOR
+           ========================================= */
+        .christmas-lights {
+            position: fixed;
+            top: -10px;
+            left: 0;
+            width: 100%;
+            height: 45px;
+            z-index: 10;
+            pointer-events: none;
+            display: flex;
+            justify-content: space-around;
+            overflow: hidden;
+        }
+
+        .light-bulb {
+            position: relative;
+            width: 14px;
+            height: 24px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            margin-top: 12px;
+            animation: twinkle-bulb 1.8s infinite alternate;
+        }
+
+        .light-bulb::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 3px;
+            width: 8px;
+            height: 7px;
+            background: #222;
+            border-radius: 2px;
+        }
+
+        .light-bulb::after {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: -25px;
+            width: 65px;
+            height: 12px;
+            border-bottom: 2px solid #1a2a1d;
+            border-radius: 50%;
+        }
+
+        .bulb-red { background: #ff2a2a; box-shadow: 0 2px 15px #ff2a2a, 0 0 25px #ff0000; animation-delay: 0s; }
+        .bulb-gold { background: #ffd700; box-shadow: 0 2px 15px #ffd700, 0 0 25px #ffae00; animation-delay: 0.4s; }
+        .bulb-green { background: #2ecc71; box-shadow: 0 2px 15px #2ecc71, 0 0 25px #00ff66; animation-delay: 0.8s; }
+        .bulb-blue { background: #3498db; box-shadow: 0 2px 15px #3498db, 0 0 25px #00a8ff; animation-delay: 1.2s; }
+
+        @keyframes twinkle-bulb {
+            0% { opacity: 0.45; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1.08); }
+        }
+
+        /* =========================================
+           LIENZOS DE NIEVE Y ESTRELLAS
+           ========================================= */
+        #snow-canvas, #sparkle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        #snow-canvas { z-index: 2; }
+        #sparkle-canvas { z-index: 9; }
+
+        /* =========================================
+           PAISAJE INFERIOR DE PINOS NEVADOS
+           ========================================= */
+        .pine-forest-bg {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 180px;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .pine-forest-bg svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* =========================================
+           CONTENEDOR PRINCIPAL
+           ========================================= */
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 55px 20px 110px;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Encabezado / Escudo */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+            position: relative;
+        }
+
+        /* Esferas colgantes decorativas en el encabezado */
+        .hanging-ornament {
+            position: absolute;
+            top: -55px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--gold), rgba(212,175,55,0.4));
+            animation: swing 3.5s ease-in-out infinite alternate;
+            transform-origin: top center;
+            z-index: 4;
+        }
+
+        .ornament-left { left: 8%; height: 95px; animation-delay: 0.2s; }
+        .ornament-right { right: 8%; height: 115px; animation-delay: 0.9s; }
+
+        .ornament-ball {
+            position: absolute;
+            bottom: -26px;
+            left: -13px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+        }
+
+        .ornament-left .ornament-ball {
+            background: radial-gradient(circle at 30% 30%, #ff5e62, var(--crimson));
+            box-shadow: 0 0 15px rgba(229, 45, 39, 0.7);
+        }
+
+        .ornament-right .ornament-ball {
+            background: radial-gradient(circle at 30% 30%, #fff3b0, var(--gold));
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.7);
+        }
+
+        @keyframes swing {
+            0% { transform: rotate(-6deg); }
+            100% { transform: rotate(6deg); }
+        }
+
+        .crest-wrapper {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 14px;
+            border-radius: 50%;
+            box-shadow: 0 0 35px rgba(212, 175, 55, 0.75), 0 0 60px rgba(179, 18, 23, 0.4);
+            border: 4px solid var(--gold);
+            margin-bottom: 20px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .crest-wrapper:hover {
+            transform: scale(1.04) rotate(2deg);
+        }
+
+        .crest-img {
+            width: 175px;
+            height: 175px;
+            object-fit: contain;
+            display: block;
+            border-radius: 50%;
+        }
+
+        .subtitle-top {
+            color: var(--gold-light);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #e5c158, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
+            margin-bottom: 12px;
+        }
+
+        .invite-intro {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 620px;
+            margin: 0 auto;
+            line-height: 1.6;
+            background: rgba(7, 19, 36, 0.55);
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        /* =========================================
+           TARJETAS DE INFORMACIÓN GENERAL
+           ========================================= */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+            margin-bottom: 45px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, rgba(14, 34, 61, 0.92), rgba(7, 19, 36, 0.95));
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(6px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--crimson), var(--gold), #ffffff, var(--gold), var(--crimson));
+        }
+
+        .holly-badge {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            font-size: 1.3rem;
+            opacity: 0.85;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+        }
+
+        .card-title {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .highlight-box {
+            background: rgba(179, 18, 23, 0.28);
+            border-left: 3px solid var(--crimson-light);
+            padding: 12px 15px;
+            border-radius: 0 10px 10px 0;
+            margin-top: 12px;
+        }
+
+        .highlight-box strong {
+            color: var(--gold-light);
+            display: block;
+            font-size: 0.92rem;
+        }
+
+        .btn-map {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            padding: 11px 20px;
+            background: linear-gradient(135deg, var(--crimson), var(--crimson-light));
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 30px;
+            border: 1px solid var(--gold);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(179, 18, 23, 0.45);
+        }
+
+        .btn-map:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(212, 175, 55, 0.5);
+        }
+
+        /* =========================================
+           SECCIÓN DEL PROGRAMA
+           ========================================= */
+        .program-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .program-header h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.1rem;
+            color: var(--gold);
+            margin-bottom: 5px;
+            text-shadow: 0 3px 10px rgba(0,0,0,0.5);
+        }
+
+        .divider {
+            height: 2px;
+            width: 150px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 10px auto;
+        }
+
+        .section-block {
+            background: rgba(14, 34, 61, 0.88);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 18px;
+            margin-bottom: 26px;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(5px);
+            transition: transform 0.25s ease;
+        }
+
+        .section-block:hover {
+            transform: translateY(-3px);
+            border-color: rgba(212, 175, 55, 0.65);
+        }
+
+        .section-banner {
+            background: linear-gradient(90deg, var(--crimson) 0%, #6e0a0e 100%);
+            padding: 16px 24px;
+            border-bottom: 2px solid var(--gold);
+            position: relative;
+        }
+
+        .section-tag {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-light);
+            font-weight: 700;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .section-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .program-list {
+            list-style: none;
+            padding: 20px 24px;
+        }
+
+        .program-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.28);
+            gap: 10px;
+        }
+
+        .program-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .program-item:first-child {
+            padding-top: 0;
+        }
+
+        .grade-badge {
+            background: rgba(212, 175, 55, 0.16);
+            color: var(--gold-light);
+            border: 1px solid var(--gold);
+            padding: 5px 13px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .song-title {
+            font-weight: 500;
+            color: var(--white);
+            font-size: 1rem;
+            text-align: right;
+            flex: 1;
+        }
+
+        .song-title i {
+            color: var(--gold);
+            margin-right: 6px;
+            font-size: 0.88rem;
+        }
+
+        /* =========================================
+           BOTONES FLOTANTES (MÚSICA Y MAGIA)
+           ========================================= */
+        .floating-controls {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            z-index: 20;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .float-btn {
+            pointer-events: auto;
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            padding: 11px 17px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.83rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.65), 0 0 15px rgba(212, 175, 55, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s ease, background 0.3s ease;
+        }
+
+        .float-btn:hover { transform: scale(1.06); }
+        .float-btn:active { transform: scale(0.95); }
+
+        .music-btn {
+            background: linear-gradient(135deg, var(--crimson), #7a0c10);
+            color: var(--gold-light);
+        }
+
+        .music-btn.playing {
+            background: linear-gradient(135deg, #9e1116, var(--crimson-light));
+            animation: pulse-gold 2s infinite;
+        }
+
+        .magic-btn {
+            background: linear-gradient(135deg, #0f4c32, #18704a);
+            color: var(--gold-light);
+        }
+
+        @keyframes pulse-gold {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.6); }
+            70% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+
+        /* Pie de página */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 22px;
+            background: rgba(6, 16, 31, 0.75);
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        footer .school-footer {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.1rem; }
+            .ornament-left, .ornament-right { display: none; }
+            .program-item { flex-direction: column; align-items: flex-start; }
+            .song-title { text-align: left; padding-left: 5px; }
+            .pine-forest-bg { height: 110px; }
+            .float-btn { padding: 10px 14px; font-size: 0.78rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Serie de Luces Navideñas Superior -->
+    <div class="christmas-lights" id="lights-container"></div>
+
+    <!-- Lienzos de Nieve y Destellos al hacer clic -->
+    <canvas id="snow-canvas"></canvas>
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- Bosque de Pinos Nevados en el Fondo -->
+    <div class="pine-forest-bg">
+        <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+            <path d="M0,170 Q360,130 720,165 T1440,150 L1440,220 L0,220 Z" fill="#0d2642" />
+            <g fill="#082419">
+                <polygon points="80,70 40,175 120,175" />
+                <polygon points="80,45 50,120 110,120" />
+                <polygon points="210,90 175,180 245,180" />
+                <polygon points="210,65 182,135 238,135" />
+                <polygon points="420,85 385,180 455,180" />
+                <polygon points="680,95 645,185 715,185" />
+                <polygon points="980,80 940,180 1020,180" />
+                <polygon points="980,55 950,130 1010,130" />
+                <polygon points="1220,75 1180,180 1260,180" />
+                <polygon points="1220,45 1190,125 1250,125" />
+                <polygon points="1360,95 1325,185 1395,185" />
+            </g>
+            <g fill="#0e3b29">
+                <polygon points="140,85 95,195 185,195" />
+                <polygon points="140,55 105,135 175,135" />
+                <polygon points="140,55 125,90 155,90" fill="#e2eef8" />
+
+                <polygon points="320,100 280,200 360,200" />
+                <polygon points="320,75 290,145 350,145" />
+                <polygon points="320,75 307,105 333,105" fill="#e2eef8" />
+
+                <polygon points="840,95 795,200 885,200" />
+                <polygon points="840,65 805,140 875,140" />
+                <polygon points="840,65 825,100 855,100" fill="#e2eef8" />
+
+                <polygon points="1110,90 1065,195 1155,195" />
+                <polygon points="1110,60 1075,135 1145,135" />
+                <polygon points="1110,60 1095,95 1125,95" fill="#e2eef8" />
+            </g>
+            <path d="M0,185 Q280,160 600,190 T1440,175 L1440,220 L0,220 Z" fill="#d9e8f5" opacity="0.9" />
+            <path d="M0,198 Q420,180 860,202 T1440,190 L1440,220 L0,220 Z" fill="#ffffff" />
+        </svg>
+    </div>
+
+    <!-- Botones Flotantes de Música y Magia -->
+    <div class="floating-controls">
+        <button class="float-btn music-btn" id="music-toggle" onclick="toggleChristmasMusic()" title="Activar o pausar música navideña">
+            <i class="fas fa-volume-mute" id="music-icon"></i>
+            <span id="music-label">Activar Música</span>
+        </button>
+
+        <button class="float-btn magic-btn" onclick="triggerChristmasBurst()" title="Lanzar magia navideña">
+            🎄 ¡Magia Navideña!
+        </button>
+    </div>
+
+    <div class="container">
+        <!-- Encabezado con esferas colgantes y escudo -->
+        <header>
+            <div class="hanging-ornament ornament-left"><div class="ornament-ball"></div></div>
+            <div class="hanging-ornament ornament-right"><div class="ornament-ball"></div></div>
+
+            <div class="crest-wrapper">
+                <!-- Asegúrate de que la imagen del escudo se llame Navidad.jpg y esté en la misma carpeta -->
+                <img src="Navidad.jpg" alt="Escudo Escuela de Ruan" class="crest-img">
+            </div>
+            <div class="subtitle-top">✨ Tienes una invitación especial ✨</div>
+            <h1>Festival Navideño</h1>
+            <p class="invite-intro">
+                La <strong>Escuela De Ruan</strong> tiene el honor de invitarle a celebrar la magia de la Navidad con el talento, música y alegría de nuestros alumnos.
+            </p>
+        </header>
+
+        <!-- Tarjetas de Ubicación y Horarios -->
+        <div class="info-grid">
+            <!-- Ubicación -->
+            <div class="card">
+                <span class="holly-badge">🎄</span>
+                <h3 class="card-title"><i class="fas fa-map-marker-alt"></i> Ubicación</h3>
+                <p><strong>Casa de la Cultura - San Pedro Mártir</strong></p>
+                <p>Carr. Federal a Cuernavaca Km 19.5,<br>San Pedro Mártir, Tlalpan, 14656, CDMX.</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=Casa+de+la+Cultura+San+Pedro+Martir+Tlalpan+CDMX" target="_blank" class="btn-map">
+                    <i class="fas fa-location-arrow"></i> Ver en Google Maps
+                </a>
+            </div>
+
+            <!-- Horarios -->
+            <div class="card">
+                <span class="holly-badge">🔔</span>
+                <h3 class="card-title"><i class="fas fa-clock"></i> Horarios y Fecha</h3>
+                <p><strong>Fecha:</strong> 11 de diciembre 2026</p>
+                <p><strong>Inicio del evento:</strong> 8:00 hrs.</p>
+                
+                <div class="highlight-box">
+                    <strong><i class="fas fa-user-graduate"></i> Hora de entrada alumnos:</strong>
+                    <p style="margin: 4px 0 0 0; font-size: 0.9rem;">
+                        • <strong>Secundaria:</strong> 7:30 hrs.<br>
+                        • <strong>Preescolar y Primaria:</strong> 7:40 hrs.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Programa del Festival -->
+        <div class="program-header">
+            <h2>⭐ Programa Oficial ⭐</h2>
+            <div class="divider"></div>
+        </div>
+
+        <!-- 1ra Sección -->
+        <div class="section-block">
+            <div class="section-banner">
+                <span class="section-tag">1ra Sección</span>
+                <div class="section-name">“Los instrumentos llegan a la Navidad”</div>
+            </div>
+            <ul class="program-list">
+                <li class="program-item">
+                    <span class="grade-badge"><i class="fas fa-music"></i>Preescolar, Primaria y Secundaria</span>
+                    <span class="song-title"><i class="fas fa-star"></i> “We wish you a merry Christmas”</span>
+                </li>
+                <li class="program-item">
+                    <span class="grade-badge"><i class="fas fa-music"></i>Preescolar, Primaria y Secundaria</span>
+                    <span class="song-title"><i class="fas fa-star"></i> “Navidad hoy es Navidad”</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 2da Sección -->
+        <div class="section-block">
+            <div class="section-banner">
+                <span class="section-tag">2da Sección</span>
+                <div class="section-name">“Ritmo Navideño”</div>
+            </div>
+            <ul class="program-list">
+                <li class="program-item">
+                    <span class="grade-badge"><i class="fas fa-snowflake"></i> 1° Secundaria</span>
+                    <span class="song-title"><i class="fas fa-tree"></i> “Mi árbol de Navidad”</span>
+                </li>
+                <li class="program-item">
+                    <span class="grade-badge"><i class="fas fa-snowflake"></i> 2° Secundaria</span>
+                    <span class="song-title"><i class="fas fa-guitar"></i> “Navidad Rock” y “Burrito Sabanero”</span>
+                </li>
+                <li class="program-item">
+                    <span class="grade-badge"><i class="fas fa-snowflake"></i> 3° Secundaria</span>
+                    <span class="song-title"><i class="fas fa-compact-disc"></i> “Remix Navideño”</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 3ra Sección -->
+        <div class="section-block">
+            <div class="section-banner">
+                <span class="section-tag">3ra Sección</span>
+                <div class="section-name">“El regalo de la Navidad: Una estrella, siete mundos y un solo corazón”</div>
+            </div>
+            <ul class="program-list">
+                <li class="program-item">
+                    <span class="grade-badge"><i class="fas fa-gift"></i> Preescolar</span>
+                    <span class="song-title"><i class="fas fa-sleigh"></i> “Santa Claus llegó a la ciudad”</span>
+                </li>
+                <li class="program-item">
+                    <span class="grade-badge"><i class="fas fa-gift"></i> 1° Primaria</span>
+                    <span class="song-title"><i class="fas fa-candy-cane"></i> “Los elfos bailan rock”</span>
+                </li>
+                <li class="program-item">
+                    <span class="grade-badge"><i class="fas fa-gift"></i> 2° Primaria</span>
+                    <span class="song-title"><i class="fas fa-drum"></i> “La marcha de los cascanueces”</span>
+                </li>
+                <li class="program-item">
+                    <span class="grade-badge"><i class="fas fa-gift"></i> 3° Primaria</span>
+                    <span class="song-title"><i class="fas fa-snowflake"></i> “Let It Snow”</span>
+                </li>
+                <li class="program-item">
+                    <span class="grade-badge"><i class="fas fa-gift"></i> 4° Primaria</span>
+                    <span class="song-title"><i class="fas fa-bell"></i> “Rodolfo el reno”</span>
+                </li>
+                <li class="program-item">
+                    <span class="grade-badge"><i class="fas fa-gift"></i> 5° Primaria</span>
+                    <span class="song-title"><i class="fas fa-star"></i> “Brilla la estrella de Navidad”</span>
+                </li>
+                <li class="program-item">
+                    <span class="grade-badge"><i class="fas fa-gift"></i> 6° Primaria</span>
+                    <span class="song-title"><i class="fas fa-holly-berry"></i> “Remix el Grinch”</span>
+                </li>
+            </ul>
+        </div>
+
+        <footer>
+            <div class="school-footer">🎄 ESCUELA DE RUAN 🎄</div>
+            <p>¡Les deseamos una Feliz Navidad y un Próspero Año Nuevo lleno de luz y alegría!</p>
+        </footer>
+    </div>
+
+    <!-- Scripts de Efectos Navideños y Música -->
+    <script>
+        // =========================================
+        // 1. SERIE DE LUCES NAVIDEÑAS
+        // =========================================
+        const lightsContainer = document.getElementById('lights-container');
+        const colors = ['bulb-red', 'bulb-gold', 'bulb-green', 'bulb-blue'];
+        const bulbCount = Math.floor(window.innerWidth / 45);
+        for (let i = 0; i < bulbCount; i++) {
+            const bulb = document.createElement('div');
+            bulb.className = `light-bulb ${colors[i % colors.length]}`;
+            lightsContainer.appendChild(bulb);
+        }
+
+        // =========================================
+        // 2. NIEVE REALISTA Y ESTRELLAS
+        // =========================================
+        const snowCanvas = document.getElementById('snow-canvas');
+        const sCtx = snowCanvas.getContext('2d');
+        let width = snowCanvas.width = window.innerWidth;
+        let height = snowCanvas.height = window.innerHeight;
+
+        const sparkleCanvas = document.getElementById('sparkle-canvas');
+        const spCtx = sparkleCanvas.getContext('2d');
+        sparkleCanvas.width = width;
+        sparkleCanvas.height = height;
+
+        window.addEventListener('resize', () => {
+            width = snowCanvas.width = sparkleCanvas.width = window.innerWidth;
+            height = snowCanvas.height = sparkleCanvas.height = window.innerHeight;
+        });
+
+        const bgStars = Array.from({ length: 45 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * (height * 0.65),
+            size: Math.random() * 2 + 0.5,
+            phase: Math.random() * Math.PI * 2
+        }));
+
+        const snowflakes = Array.from({ length: 110 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 3.5 + 1.2,
+            speedY: Math.random() * 1.2 + 0.5,
+            drift: Math.random() * 2 - 1,
+            opacity: Math.random() * 0.75 + 0.25,
+            isCrystal: Math.random() > 0.78
+        }));
+
+        function drawCrystalFlake(ctx, x, y, r, opacity) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.strokeStyle = `rgba(255, 255, 255, ${opacity})`;
+            ctx.lineWidth = 1;
+            for (let i = 0; i < 6; i++) {
+                ctx.rotate(Math.PI / 3);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.lineTo(0, r * 2.2);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        let angle = 0;
+        function animateSnow() {
+            sCtx.clearRect(0, 0, width, height);
+            angle += 0.015;
+
+            bgStars.forEach(st => {
+                const alpha = 0.3 + Math.abs(Math.sin(angle * 1.5 + st.phase)) * 0.7;
+                sCtx.fillStyle = `rgba(252, 246, 186, ${alpha})`;
+                sCtx.beginPath();
+                sCtx.arc(st.x, st.y, st.size, 0, Math.PI * 2);
+                sCtx.fill();
+            });
+
+            snowflakes.forEach(f => {
+                if (f.isCrystal) {
+                    drawCrystalFlake(sCtx, f.x, f.y, f.r, f.opacity);
+                } else {
+                    sCtx.beginPath();
+                    sCtx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                    sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    sCtx.fill();
+                }
+
+                f.y += f.speedY;
+                f.x += Math.sin(angle + f.drift) * 0.7;
+
+                if (f.y > height + 10) {
+                    f.y = -10;
+                    f.x = Math.random() * width;
+                }
+                if (f.x > width + 10) f.x = -10;
+                if (f.x < -10) f.x = width + 10;
+            });
+
+            requestAnimationFrame(animateSnow);
+        }
+        animateSnow();
+
+        // =========================================
+        // 3. PARTÍCULAS MÁGICAS AL HACER CLIC
+        // =========================================
+        let particles = [];
+        const festiveIcons = ['❄️', '⭐', '✨', '🎄', '🎁'];
+
+        function createBurst(x, y, count = 14) {
+            for (let i = 0; i < count; i++) {
+                const speed = Math.random() * 4 + 1.5;
+                const dir = Math.random() * Math.PI * 2;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(dir) * speed,
+                    vy: Math.sin(dir) * speed - 1.5,
+                    alpha: 1,
+                    size: Math.random() * 14 + 12,
+                    icon: festiveIcons[Math.floor(Math.random() * festiveIcons.length)]
+                });
+            }
+        }
+
+        function triggerChristmasBurst() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    createBurst(
+                        Math.random() * (width * 0.8) + width * 0.1,
+                        Math.random() * (height * 0.5) + height * 0.1,
+                        18
+                    );
+                }, i * 180);
+            }
+        }
+
+        function animateSparkles() {
+            spCtx.clearRect(0, 0, width, height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.08;
+                p.alpha -= 0.018;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                } else {
+                    spCtx.save();
+                    spCtx.globalAlpha = p.alpha;
+                    spCtx.font = `${p.size}px serif`;
+                    spCtx.fillText(p.icon, p.x, p.y);
+                    spCtx.restore();
+                }
+            }
+            requestAnimationFrame(animateSparkles);
+        }
+        animateSparkles();
+
+        // =========================================
+        // 4. AUDIO NAVIDEÑO (CAJA MUSICAL INTEGRADA)
+        // =========================================
+        let audioCtx = null;
+        let isPlaying = false;
+        let noteIndex = 0;
+        let melodyTimer = null;
+        let userManuallyMuted = false;
+
+        // Notas en Hz: "We Wish You a Merry Christmas" + "Jingle Bells"
+        const notes = {
+            C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00,
+            A4: 440.00, Bb4: 466.16, B4: 493.88, C5: 523.25, D5: 587.33,
+            E5: 659.25, F5: 698.46, G5: 783.99, REST: 0
+        };
+
+        const christmasMelody = [
+            // We Wish You a Merry Christmas
+            [notes.C4, 0.4], [notes.F4, 0.4], [notes.F4, 0.2], [notes.G4, 0.2], [notes.F4, 0.2], [notes.E4, 0.2],
+            [notes.D4, 0.4], [notes.D4, 0.4], [notes.D4, 0.4], [notes.G4, 0.4], [notes.G4, 0.2], [notes.A4, 0.2],
+            [notes.G4, 0.2], [notes.F4, 0.2], [notes.E4, 0.4], [notes.C4, 0.4], [notes.C4, 0.4], [notes.A4, 0.4],
+            [notes.A4, 0.2], [notes.Bb4, 0.2], [notes.A4, 0.2], [notes.G4, 0.2], [notes.F4, 0.4], [notes.D4, 0.4],
+            [notes.C4, 0.2], [notes.C4, 0.2], [notes.D4, 0.4], [notes.G4, 0.4], [notes.E4, 0.4], [notes.F4, 0.8],
+            [notes.REST, 0.4],
+            // Jingle Bells (Coro)
+            [notes.E4, 0.3], [notes.E4, 0.3], [notes.E4, 0.6],
+            [notes.E4, 0.3], [notes.E4, 0.3], [notes.E4, 0.6],
+            [notes.E4, 0.3], [notes.G4, 0.3], [notes.C4, 0.45], [notes.D4, 0.15], [notes.E4, 0.9],
+            [notes.F4, 0.3], [notes.F4, 0.3], [notes.F4, 0.45], [notes.F4, 0.15],
+            [notes.F4, 0.3], [notes.E4, 0.3], [notes.E4, 0.3], [notes.E4, 0.15], [notes.E4, 0.15],
+            [notes.E4, 0.3], [notes.D4, 0.3], [notes.D4, 0.3], [notes.E4, 0.3], [notes.D4, 0.6], [notes.G4, 0.6],
+            [notes.REST, 0.6]
+        ];
+
+        function playBellTone(freq, duration) {
+            if (!audioCtx || freq === 0) return;
+
+            const now = audioCtx.currentTime;
+            
+            // Oscilador principal (tono cálido)
+            const osc1 = audioCtx.createOscillator();
+            // Oscilador armónico (brillo de campanita)
+            const osc2 = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc1.type = 'sine';
+            osc2.type = 'triangle';
+
+            osc1.frequency.setValueAtTime(freq, now);
+            osc2.frequency.setValueAtTime(freq * 2, now); // Octava superior suave
+
+            // Envolvente suave tipo caja musical
+            gainNode.gain.setValueAtTime(0.001, now);
+            gainNode.gain.exponentialRampToValueAtTime(0.12, now + 0.03);
+            gainNode.gain.exponentialRampToValueAtTime(0.0008, now + duration * 1.4);
+
+            const osc2Gain = audioCtx.createGain();
+            osc2Gain.gain.setValueAtTime(0.25, now);
+
+            osc1.connect(gainNode);
+            osc2.connect(osc2Gain);
+            osc2Gain.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + duration * 1.45);
+            osc2.stop(now + duration * 1.45);
+        }
+
+        function scheduleNextNote() {
+            if (!isPlaying) return;
+            const [freq, dur] = christmasMelody[noteIndex];
+            playBellTone(freq, dur);
+            noteIndex = (noteIndex + 1) % christmasMelody.length;
+            melodyTimer = setTimeout(scheduleNextNote, dur * 1000);
+        }
+
+        function updateMusicUI() {
+            const btn = document.getElementById('music-toggle');
+            const icon = document.getElementById('music-icon');
+            const label = document.getElementById('music-label');
+
+            if (isPlaying) {
+                btn.classList.add('playing');
+                icon.className = 'fas fa-volume-up';
+                label.textContent = 'Música: ON';
+            } else {
+                btn.classList.remove('playing');
+                icon.className = 'fas fa-volume-mute';
+                label.textContent = 'Activar Música';
+            }
+        }
+
+        function startMusic() {
+            if (isPlaying) return;
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            isPlaying = true;
+            updateMusicUI();
+            scheduleNextNote();
+        }
+
+        function stopMusic() {
+            isPlaying = false;
+            clearTimeout(melodyTimer);
+            updateMusicUI();
+        }
+
+        function toggleChristmasMusic() {
+            if (isPlaying) {
+                userManuallyMuted = true;
+                stopMusic();
+            } else {
+                userManuallyMuted = false;
+                startMusic();
+            }
+        }
+
+        // Iniciar música automáticamente en el primer toque/clic del invitado en la página
+        window.addEventListener('click', (e) => {
+            createBurst(e.clientX, e.clientY, 10);
+            if (!isPlaying && !userManuallyMuted && !e.target.closest('#music-toggle')) {
+                startMusic();
+            }
+        });
+    </script>
+</body>
+</html>
